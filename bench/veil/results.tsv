@@ -1,0 +1,52 @@
+what	protocol	size	tool	version	settings	machine	run	result	count	wall_s	peak_mb	started_sgt
+build	Commit	Participants=10 Rounds=3	veil	d618dab314bf	lean=4.36.0 limit=600	9950x3d-cf13	1	pass	1	6.73	975	2026-12-28 01:32:41
+build	Lock	Clients=6 Rounds=3	veil	d618dab314bf	lean=4.36.0 limit=600	9950x3d-cf13	1	pass	1	7.76	1012	2026-12-28 01:36:24
+build	Ring	Nodes=13	veil	d618dab314bf	lean=4.36.0 limit=600	9950x3d-cf13	1	pass	1	5.54	940	2026-12-28 01:40:11
+prove	Commit		pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 limit=600	9950x3d-cf13	1	pass	355	1.15	187	2026-12-28 01:31:43
+prove	Commit		pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 limit=600	9950x3d-cf13	2	pass	355	1.13	157	2026-12-28 01:31:48
+prove	Commit		pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 limit=600	9950x3d-cf13	3	pass	355	1.13	157	2026-12-28 01:31:53
+prove	Commit		veil	d618dab314bf	lean=4.36.0 limit=600	9950x3d-cf13	1	pass	80	3.83	552	2026-12-28 01:31:39
+prove	Commit		veil	d618dab314bf	lean=4.36.0 limit=600	9950x3d-cf13	2	pass	80	3.78	535	2026-12-28 01:31:44
+prove	Commit		veil	d618dab314bf	lean=4.36.0 limit=600	9950x3d-cf13	3	pass	80	3.83	541	2026-12-28 01:31:49
+prove	Lock		pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 limit=600	9950x3d-cf13	1	pass	33	1.11	125	2026-12-28 01:31:56
+prove	Lock		pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 limit=600	9950x3d-cf13	2	pass	33	1.11	113	2026-12-28 01:31:59
+prove	Lock		pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 limit=600	9950x3d-cf13	3	pass	33	1.05	123	2026-12-28 01:32:02
+prove	Lock		veil	d618dab314bf	lean=4.36.0 limit=600	9950x3d-cf13	1	pass	15	2.03	485	2026-12-28 01:31:54
+prove	Lock		veil	d618dab314bf	lean=4.36.0 limit=600	9950x3d-cf13	2	pass	15	2.03	458	2026-12-28 01:31:57
+prove	Lock		veil	d618dab314bf	lean=4.36.0 limit=600	9950x3d-cf13	3	pass	15	2.01	477	2026-12-28 01:32:00
+prove	Paxos		pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 limit=600	9950x3d-cf13	1	pass	994	2.76	398	2026-12-28 01:32:08
+prove	Paxos		pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 limit=600	9950x3d-cf13	2	pass	994	2.80	402	2026-12-28 01:32:16
+prove	Paxos		pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 limit=600	9950x3d-cf13	3	pass	994	2.80	382	2026-12-28 01:32:23
+prove	Paxos		veil	d618dab314bf	lean=4.36.0 limit=600	9950x3d-cf13	1	pass	48	4.78	609	2026-12-28 01:32:03
+prove	Paxos		veil	d618dab314bf	lean=4.36.0 limit=600	9950x3d-cf13	2	pass	48	4.75	603	2026-12-28 01:32:11
+prove	Paxos		veil	d618dab314bf	lean=4.36.0 limit=600	9950x3d-cf13	3	pass	48	4.79	587	2026-12-28 01:32:18
+prove	Peterson		pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 limit=600	9950x3d-cf13	1	pass	776	2.12	302	2026-12-28 01:32:29
+prove	Peterson		pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 limit=600	9950x3d-cf13	2	pass	776	2.12	261	2026-12-28 01:32:34
+prove	Peterson		pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 limit=600	9950x3d-cf13	3	pass	776	2.08	182	2026-12-28 01:32:39
+prove	Peterson		veil	d618dab314bf	lean=4.36.0 limit=600	9950x3d-cf13	1	pass	42	2.86	592	2026-12-28 01:32:26
+prove	Peterson		veil	d618dab314bf	lean=4.36.0 limit=600	9950x3d-cf13	2	pass	42	2.90	611	2026-12-28 01:32:31
+prove	Peterson		veil	d618dab314bf	lean=4.36.0 limit=600	9950x3d-cf13	3	pass	42	2.88	614	2026-12-28 01:32:36
+prove	Ring		pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 limit=600	9950x3d-cf13	1	pass	109	0.12	102	2026-12-28 01:31:34
+prove	Ring		pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 limit=600	9950x3d-cf13	2	pass	109	0.12	112	2026-12-28 01:31:37
+prove	Ring		pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 limit=600	9950x3d-cf13	3	pass	109	0.12	100	2026-12-28 01:31:39
+prove	Ring		veil	d618dab314bf	lean=4.36.0 limit=600	9950x3d-cf13	1	pass	15	1.97	465	2026-12-28 01:31:32
+prove	Ring		veil	d618dab314bf	lean=4.36.0 limit=600	9950x3d-cf13	2	pass	15	2.05	462	2026-12-28 01:31:34
+prove	Ring		veil	d618dab314bf	lean=4.36.0 limit=600	9950x3d-cf13	3	pass	15	2.03	463	2026-12-28 01:31:37
+search	Commit	Participants=10 Rounds=3	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=600	9950x3d-cf13	1	pass	531534	0.20	57	2026-12-28 01:33:59
+search	Commit	Participants=10 Rounds=3	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=600	9950x3d-cf13	2	pass	531534	0.18	61	2026-12-28 01:35:12
+search	Commit	Participants=10 Rounds=3	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=600	9950x3d-cf13	3	pass	531534	0.20	57	2026-12-28 01:36:24
+search	Commit	Participants=10 Rounds=3	veil	d618dab314bf	lean=4.36.0 workers=8 limit=600	9950x3d-cf13	1	pass	23287127	71.34	3701	2026-12-28 01:32:48
+search	Commit	Participants=10 Rounds=3	veil	d618dab314bf	lean=4.36.0 workers=8 limit=600	9950x3d-cf13	2	pass	23287127	72.14	3670	2026-12-28 01:34:00
+search	Commit	Participants=10 Rounds=3	veil	d618dab314bf	lean=4.36.0 workers=8 limit=600	9950x3d-cf13	3	pass	23287127	71.56	3646	2026-12-28 01:35:12
+search	Lock	Clients=6 Rounds=3	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=600	9950x3d-cf13	1	pass	26687891	5.33	2156	2026-12-28 01:37:39
+search	Lock	Clients=6 Rounds=3	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=600	9950x3d-cf13	2	pass	26688262	5.53	2032	2026-12-28 01:38:52
+search	Lock	Clients=6 Rounds=3	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=600	9950x3d-cf13	3	pass	26688307	5.30	2142	2026-12-28 01:40:05
+search	Lock	Clients=6 Rounds=3	veil	d618dab314bf	lean=4.36.0 workers=8 limit=600	9950x3d-cf13	1	pass	38834459	67.27	3660	2026-12-28 01:36:32
+search	Lock	Clients=6 Rounds=3	veil	d618dab314bf	lean=4.36.0 workers=8 limit=600	9950x3d-cf13	2	pass	38834459	67.74	3637	2026-12-28 01:37:44
+search	Lock	Clients=6 Rounds=3	veil	d618dab314bf	lean=4.36.0 workers=8 limit=600	9950x3d-cf13	3	pass	38834459	67.71	3621	2026-12-28 01:38:58
+search	Ring	Nodes=13	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=600	9950x3d-cf13	1	pass	6366109	4.81	463	2026-12-28 01:41:27
+search	Ring	Nodes=13	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=600	9950x3d-cf13	2	pass	6365922	4.79	497	2026-12-28 01:42:43
+search	Ring	Nodes=13	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=600	9950x3d-cf13	3	pass	6366431	4.89	463	2026-12-28 01:43:59
+search	Ring	Nodes=13	veil	d618dab314bf	lean=4.36.0 workers=8 limit=600	9950x3d-cf13	1	pass	19053442	71.12	2125	2026-12-28 01:40:16
+search	Ring	Nodes=13	veil	d618dab314bf	lean=4.36.0 workers=8 limit=600	9950x3d-cf13	2	pass	19053442	71.28	2136	2026-12-28 01:41:32
+search	Ring	Nodes=13	veil	d618dab314bf	lean=4.36.0 workers=8 limit=600	9950x3d-cf13	3	pass	19053442	71.20	2144	2026-12-28 01:42:48

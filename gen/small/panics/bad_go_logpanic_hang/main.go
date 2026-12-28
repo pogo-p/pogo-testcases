@@ -1,0 +1,21 @@
+// want: crashes
+
+package main
+
+import (
+	"context"
+	"log"
+	"os/signal"
+	"syscall"
+)
+
+func main() {
+	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
+	defer stop()
+	_ = ctx
+	defer func() { _ = recover() }()
+	c := make(chan int)
+	go log.Panic("x")
+	<-ctx.Done()
+	<-c
+}

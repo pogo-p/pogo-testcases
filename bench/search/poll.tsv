@@ -1,0 +1,47 @@
+model	nodes	properties	tool	version	settings	machine	run	result	states	wall_s	states_per_s	peak_mb	started_sgt
+early-tally,one-by-one	3	TallyOK,AllFinish	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=300	9950x3d-cf13	1	TallyOK broken	71	0.01		19	2026-12-28 02:11:27
+early-tally,one-by-one	3	TypeInvariant	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=4g limit=300	9950x3d-cf13	1	pass	33146	0.37		348	2026-12-28 02:11:22
+early-tally,one-by-one	3	TypeInvariant	tlx	0.3.3	workers=8 maxmem=4000 limit=300 -noautosymmetry -noproject	9950x3d-cf13	1	pass	33146	0.02		103	2026-12-28 02:11:23
+early-tally,one-by-one	3	TypeInvariant,TallyOK,AllFinish	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=4g limit=300	9950x3d-cf13	1	TallyOK broken	292	0.24		191	2026-12-28 02:11:24
+early-tally,one-by-one	3	TypeInvariant,TallyOK,AllFinish	tlx	0.3.3	workers=8 maxmem=4000 limit=300 -noautosymmetry -noproject	9950x3d-cf13	1	TallyOK broken	268	0.03		132	2026-12-28 02:11:24
+early-tally,together	3	TallyOK,AllFinish	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=300	9950x3d-cf13	1	pass	45081	0.04		28	2026-12-28 02:11:27
+early-tally,together	3	TypeInvariant	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=4g limit=300	9950x3d-cf13	1	pass	8330	0.36		267	2026-12-28 02:11:22
+early-tally,together	3	TypeInvariant	tlx	0.3.3	workers=8 maxmem=4000 limit=300 -noautosymmetry -noproject	9950x3d-cf13	1	pass	8330	0.02		97	2026-12-28 02:11:22
+early-tally,together	3	TypeInvariant,TallyOK,AllFinish	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=4g limit=300	9950x3d-cf13	1	pass	8330	0.68		452	2026-12-28 02:11:23
+early-tally,together	3	TypeInvariant,TallyOK,AllFinish	tlx	0.3.3	workers=8 maxmem=4000 limit=300 -noautosymmetry -noproject	9950x3d-cf13	1	pass	8330	0.03		129	2026-12-28 02:11:24
+one-by-one	3	TallyOK	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=300	9950x3d-cf13	1	pass	202321	0.09		46	2026-12-28 02:11:30
+one-by-one	3	TallyOK	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=4g limit=300	9950x3d-cf13	1	pass	33146	0.43		378	2026-12-28 02:11:27
+one-by-one	3	TallyOK	tlx	0.3.3	workers=8 maxmem=4000 limit=300 -noautosymmetry -noproject	9950x3d-cf13	1	pass	33146	0.02		103	2026-12-28 02:11:27
+one-by-one	3	TallyOK,AllFinish	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=300	9950x3d-cf13	1	pass	207188	0.13		51	2026-12-28 02:30:57
+one-by-one	4	TallyOK	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=300	9950x3d-cf13	1	pass	265914068	83.43	3187130	11928	2026-12-28 02:29:27
+one-by-one	4	TallyOK	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=4g limit=300	9950x3d-cf13	1	pass	31480264	66.92	470410	2206	2026-12-28 02:11:51
+one-by-one	4	TallyOK	tlx	0.3.3	workers=8 maxmem=4000 limit=300 -noautosymmetry -noproject	9950x3d-cf13	1	pass	31480264	3.84	8201460	2393	2026-12-28 02:12:58
+one-by-one,inboxes	3	TallyOK	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=4g limit=300	9950x3d-cf13	1	pass	62904	0.54		476	2026-12-28 02:11:27
+one-by-one,inboxes	3	TallyOK	tlx	0.3.3	workers=8 maxmem=4000 limit=300 -noautosymmetry -noproject	9950x3d-cf13	1	pass	62904	0.03		124	2026-12-28 02:11:28
+one-by-one,inboxes	4	TallyOK	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=4g limit=300	9950x3d-cf13	1	pass	131791576	243.32	541633	3012	2026-12-28 02:13:02
+one-by-one,inboxes	4	TallyOK	tlx	0.3.3	workers=8 maxmem=4000 limit=300 -noautosymmetry -noproject	9950x3d-cf13	1	pass	131791576	24.88	5296351	4950	2026-12-28 02:17:05
+one-by-one,inboxes,start-up	3	TallyOK	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=4g limit=300	9950x3d-cf13	1	pass	96046	0.62		527	2026-12-28 02:11:28
+one-by-one,inboxes,start-up	3	TallyOK	tlx	0.3.3	workers=8 maxmem=4000 limit=300 -noautosymmetry -noproject	9950x3d-cf13	1	pass	96046	0.04		127	2026-12-28 02:11:29
+one-by-one,inboxes,start-up	4	TallyOK	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=4g limit=300	9950x3d-cf13	1	stopped		300.05		3070	2026-12-28 02:17:30
+one-by-one,inboxes,start-up	4	TallyOK	tlx	0.3.3	workers=8 maxmem=4000 limit=300 -noautosymmetry -noproject	9950x3d-cf13	1	pass	170627524	29.10	5863609	4839	2026-12-28 02:22:31
+one-by-one,inboxes,start-up,pauses	3	TallyOK	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=4g limit=300	9950x3d-cf13	1	pass	262664	0.96		1268	2026-12-28 02:11:29
+one-by-one,inboxes,start-up,pauses	3	TallyOK	tlx	0.3.3	workers=8 maxmem=4000 limit=300 -noautosymmetry -noproject	9950x3d-cf13	1	pass	262664	0.04		135	2026-12-28 02:11:30
+one-by-one,inboxes,start-up,pauses	4	TallyOK	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=4g limit=300	9950x3d-cf13	1	stopped		300.05		3156	2026-12-28 02:23:00
+one-by-one,inboxes,start-up,pauses	4	TallyOK	tlx	0.3.3	workers=8 maxmem=4000 limit=300 -noautosymmetry -noproject	9950x3d-cf13	1	pass	406442144	53.57	7586845	6653	2026-12-28 02:28:00
+one-by-one,unordered	3	TallyOK	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=300	9950x3d-cf13	1	pass	34831	0.03		30	2026-12-28 02:11:30
+one-by-one,unordered	4	TallyOK	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=300	9950x3d-cf13	1	pass	11185738	6.89	1622445	815	2026-12-28 02:30:50
+silent-done,one-by-one	3	TallyOK,AllFinish	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=300	9950x3d-cf13	1	AllFinish broken	31	0.01		17	2026-12-28 02:11:27
+silent-done,one-by-one	3	TypeInvariant	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=4g limit=300	9950x3d-cf13	1	pass	35384	0.44		384	2026-12-28 02:11:24
+silent-done,one-by-one	3	TypeInvariant	tlx	0.3.3	workers=8 maxmem=4000 limit=300 -noautosymmetry -noproject	9950x3d-cf13	1	pass	35384	0.02		103	2026-12-28 02:11:25
+silent-done,one-by-one	3	TypeInvariant,TallyOK,AllFinish	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=4g limit=300	9950x3d-cf13	1	AllFinish broken	35384	1.05	33543	1215	2026-12-28 02:11:25
+silent-done,one-by-one	3	TypeInvariant,TallyOK,AllFinish	tlx	0.3.3	workers=8 maxmem=4000 limit=300 -noautosymmetry -noproject	9950x3d-cf13	1	AllFinish broken	35384	0.04		132	2026-12-28 02:11:27
+silent-done,together	3	TypeInvariant	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=4g limit=300	9950x3d-cf13	1	pass	9386	0.37		265	2026-12-28 02:11:24
+silent-done,together	3	TypeInvariant	tlx	0.3.3	workers=8 maxmem=4000 limit=300 -noautosymmetry -noproject	9950x3d-cf13	1	pass	9386	0.02		107	2026-12-28 02:11:24
+silent-done,together	3	TypeInvariant,TallyOK,AllFinish	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=4g limit=300	9950x3d-cf13	1	AllFinish broken	9386	0.64		457	2026-12-28 02:11:25
+silent-done,together	3	TypeInvariant,TallyOK,AllFinish	tlx	0.3.3	workers=8 maxmem=4000 limit=300 -noautosymmetry -noproject	9950x3d-cf13	1	AllFinish broken	9386	0.03		132	2026-12-28 02:11:25
+together	3	TallyOK	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=300	9950x3d-cf13	1	pass	44433	0.02		28	2026-12-28 02:11:30
+together	3	TallyOK	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=4g limit=300	9950x3d-cf13	1	pass	8330	0.32		270	2026-12-28 02:11:27
+together	3	TallyOK	tlx	0.3.3	workers=8 maxmem=4000 limit=300 -noautosymmetry -noproject	9950x3d-cf13	1	pass	8330	0.02		103	2026-12-28 02:11:27
+together	4	TallyOK	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=300	9950x3d-cf13	1	pass	115642364	32.97	3507513	9468	2026-12-28 02:28:54
+together	4	TallyOK	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=4g limit=300	9950x3d-cf13	1	pass	10797172	20.07	538000	2143	2026-12-28 02:11:30
+together	4	TallyOK	tlx	0.3.3	workers=8 maxmem=4000 limit=300 -noautosymmetry -noproject	9950x3d-cf13	1	pass	10797172	1.28	8450473	864	2026-12-28 02:11:50

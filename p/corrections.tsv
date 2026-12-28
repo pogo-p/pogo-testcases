@@ -1,0 +1,6 @@
+# Regression programs that don't do what P's folder for them says: the case, what is true, why.
+# P's own runner skips Feature5ModuleSystem, so nothing there checks those folders' names.
+Feature5ModuleSystem/Correct/Elevator	DynamicError	eOpenDoor is queued before eTimerFired, and the timer ignores the stop request: eTimerFired reaches StoppingTimer, which doesn't handle it
+Feature5ModuleSystem/Correct/ElevatorMod	DynamicError	the same model as Elevator
+Feature5ModuleSystem/Correct/OSR	DynamicError	written for P 1's push transitions: sStoppingTimerDriver doesn't inherit its caller's defer of eD0Exit in P 2
+Feature1SMLevelDecls/Correct/BugRepro	DynamicError	its Safety spec marks the assertion that fails with "//fails"; it is too deep for P's schedules

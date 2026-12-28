@@ -1,0 +1,23 @@
+// want: exits
+
+package main
+
+import (
+	"context"
+	"errors"
+	"os/signal"
+	"syscall"
+)
+
+func main() {
+	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
+	defer stop()
+	_ = ctx
+	errc := make(chan error, 2)
+	go func() { errc <- errors.New("bind") }()
+	go func() { <-ctx.Done(); errc <- nil }()
+	select {
+	case <-ctx.Done():
+	case <-errc:
+	}
+}

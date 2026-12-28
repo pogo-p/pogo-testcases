@@ -1,0 +1,40 @@
+protocol	size	tool	version	settings	machine	run	result	states	wall_s	peak_mb	started_sgt
+Commit	Participants=10 Rounds=3	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=1800	9950x3d-cf13	1	pass	531534	0.19	67	2026-12-28 01:44:57
+Commit	Participants=10 Rounds=3	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=1800	9950x3d-cf13	2	pass	531534	0.19	67	2026-12-28 01:45:48
+Commit	Participants=10 Rounds=3	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=1800	9950x3d-cf13	3	pass	531534	0.18	67	2026-12-28 01:46:39
+Commit	Participants=10 Rounds=3	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=8g limit=1800	9950x3d-cf13	1	pass	23287127	38.23	4097	2026-12-28 01:44:05
+Commit	Participants=10 Rounds=3	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=8g limit=1800	9950x3d-cf13	2	pass	23287127	37.19	4080	2026-12-28 01:44:57
+Commit	Participants=10 Rounds=3	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=8g limit=1800	9950x3d-cf13	3	pass	23287127	37.47	4082	2026-12-28 01:45:48
+Commit	Participants=10 Rounds=3	tlx	0.3.3	workers=8 maxmem=8000 limit=1800	9950x3d-cf13	1	pass	23287127	13.98	7686	2026-12-28 01:44:43
+Commit	Participants=10 Rounds=3	tlx	0.3.3	workers=8 maxmem=8000 limit=1800	9950x3d-cf13	2	pass	23287127	13.59	8033	2026-12-28 01:45:34
+Commit	Participants=10 Rounds=3	tlx	0.3.3	workers=8 maxmem=8000 limit=1800	9950x3d-cf13	3	pass	23287127	13.70	7916	2026-12-28 01:46:25
+Lock	Clients=6 Rounds=3	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=1800	9950x3d-cf13	1	pass	26688290	5.07	2108	2026-12-28 01:47:36
+Lock	Clients=6 Rounds=3	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=1800	9950x3d-cf13	2	pass	26688441	5.08	1996	2026-12-28 01:48:38
+Lock	Clients=6 Rounds=3	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=1800	9950x3d-cf13	3	pass	26687668	5.32	1846	2026-12-28 01:49:40
+Lock	Clients=6 Rounds=3	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=8g limit=1800	9950x3d-cf13	1	pass	38834459	38.78	4172	2026-12-28 01:46:39
+Lock	Clients=6 Rounds=3	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=8g limit=1800	9950x3d-cf13	2	pass	38834459	38.22	4133	2026-12-28 01:47:41
+Lock	Clients=6 Rounds=3	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=8g limit=1800	9950x3d-cf13	3	pass	38834459	38.47	4174	2026-12-28 01:48:43
+Lock	Clients=6 Rounds=3	tlx	0.3.3	workers=8 maxmem=8000 limit=1800	9950x3d-cf13	1	pass	38834459	18.18	5985	2026-12-28 01:47:18
+Lock	Clients=6 Rounds=3	tlx	0.3.3	workers=8 maxmem=8000 limit=1800	9950x3d-cf13	2	pass	38834459	18.23	6020	2026-12-28 01:48:20
+Lock	Clients=6 Rounds=3	tlx	0.3.3	workers=8 maxmem=8000 limit=1800	9950x3d-cf13	3	pass	38834459	18.29	5969	2026-12-28 01:49:21
+Poll	Nodes=4	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=1800	9950x3d-cf13	1	pass	265913388	85.00	12004	2026-12-28 02:09:57
+Poll	Nodes=4	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=8g limit=1800	9950x3d-cf13	1	pass	346875024	704.19	5852	2026-12-28 01:57:33
+Poll	Nodes=4	tlx	0.3.3	workers=8 maxmem=8000 limit=1800	9950x3d-cf13	1	pass	346875024	39.10	8307	2026-12-28 02:09:18
+Register	Replicas=3 Writes=5 Reads=2	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=1800	9950x3d-cf13	1	pass	15771326	3.74	1217	2026-12-28 02:34:42
+Register	Replicas=3 Writes=5 Reads=2	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=1800	9950x3d-cf13	2	pass	15771563	3.74	1410	2026-12-28 02:35:57
+Register	Replicas=3 Writes=5 Reads=2	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=1800	9950x3d-cf13	3	pass	15772002	3.75	1212	2026-12-28 02:37:11
+Register	Replicas=3 Writes=5 Reads=2	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=8g limit=1800	9950x3d-cf13	1	pass	44324096	60.67	4317	2026-12-28 02:33:30
+Register	Replicas=3 Writes=5 Reads=2	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=8g limit=1800	9950x3d-cf13	2	pass	44324096	59.46	4335	2026-12-28 02:34:46
+Register	Replicas=3 Writes=5 Reads=2	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=8g limit=1800	9950x3d-cf13	3	pass	44324096	60.01	4313	2026-12-28 02:36:01
+Register	Replicas=3 Writes=5 Reads=2	tlx	0.3.3	workers=8 maxmem=8000 limit=1800	9950x3d-cf13	1	pass	44324096	11.10	8154	2026-12-28 02:34:31
+Register	Replicas=3 Writes=5 Reads=2	tlx	0.3.3	workers=8 maxmem=8000 limit=1800	9950x3d-cf13	2	pass	44324096	11.31	8613	2026-12-28 02:35:45
+Register	Replicas=3 Writes=5 Reads=2	tlx	0.3.3	workers=8 maxmem=8000 limit=1800	9950x3d-cf13	3	pass	44324096	10.91	8105	2026-12-28 02:37:01
+Ring	Nodes=13	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=1800	9950x3d-cf13	1	pass	6365612	4.86	457	2026-12-28 01:51:00
+Ring	Nodes=13	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=1800	9950x3d-cf13	2	pass	6365840	4.85	474	2026-12-28 01:52:18
+Ring	Nodes=13	pogo	v0.0.0-20261227134401-b69095b07ab2	go=1.27.5 workers=8 search-memory=12000 limit=1800	9950x3d-cf13	3	pass	6365654	4.87	488	2026-12-28 01:53:37
+Ring	Nodes=13	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=8g limit=1800	9950x3d-cf13	1	pass	19053442	61.75	4017	2026-12-28 01:49:45
+Ring	Nodes=13	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=8g limit=1800	9950x3d-cf13	2	pass	19053442	61.02	3992	2026-12-28 01:51:04
+Ring	Nodes=13	tlc	2026.12.06.053005	java=25.0.5.1 workers=8 heap=8g limit=1800	9950x3d-cf13	3	pass	19053442	62.15	4023	2026-12-28 01:52:23
+Ring	Nodes=13	tlx	0.3.3	workers=8 maxmem=8000 limit=1800	9950x3d-cf13	1	pass	19053442	12.65	4785	2026-12-28 01:50:47
+Ring	Nodes=13	tlx	0.3.3	workers=8 maxmem=8000 limit=1800	9950x3d-cf13	2	pass	19053442	12.50	4788	2026-12-28 01:52:05
+Ring	Nodes=13	tlx	0.3.3	workers=8 maxmem=8000 limit=1800	9950x3d-cf13	3	pass	19053442	12.47	4805	2026-12-28 01:53:25

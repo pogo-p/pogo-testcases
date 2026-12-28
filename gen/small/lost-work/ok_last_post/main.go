@@ -1,0 +1,35 @@
+// want: exits
+
+package main
+
+import (
+	"context"
+	"net/http"
+	"os/signal"
+	"sync"
+	"syscall"
+	"time"
+)
+
+var wg sync.WaitGroup
+
+// post outlives the stop, for at most 5 seconds.
+func post(ctx context.Context) {
+	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
+	defer cancel()
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, "http://127.0.0.1:1/", nil)
+	if err != nil {
+		return
+	}
+	if resp, err := http.DefaultClient.Do(req); err == nil {
+		_ = resp.Body.Close()
+	}
+}
+
+func main() {
+	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM)
+	defer stop()
+	wg.Go(func() { <-ctx.Done(); post(ctx) })
+	<-ctx.Done()
+	wg.Wait()
+}

@@ -1,0 +1,2 @@
+machine	cpu	cores	threads	memory_gib	os
+9950x3d-cf13	AMD Ryzen 9 9950X3D 16-Core Processor	16	32	31	Arch Linux

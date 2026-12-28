@@ -1,0 +1,26 @@
+// want: hangs
+
+package main
+
+import (
+	"context"
+	"os/signal"
+	"syscall"
+)
+
+type runner interface{ Run() }
+type hang struct{ c chan int }
+
+func (h hang) Run() { <-h.c }
+
+type svc struct{ r runner }
+
+func set[T runner](s *svc, r T) { s.r = r }
+func main() {
+	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM)
+	defer stop()
+	s := &svc{}
+	set(s, hang{make(chan int)})
+	<-ctx.Done()
+	s.r.Run()
+}

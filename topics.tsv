@@ -1,0 +1,24 @@
+# What a case is about: its folder, or what its code uses. `testcases run -topic <topic>` runs those of every suite.
+channels	Go: sends, receives, buffers, closes and select
+contexts	Go: who ends a context, and who waits for that
+flags	Go: a variable or a count that goroutines share and look at again and again
+functions	Go: which function a call reaches: values, closures, interfaces, generic code
+http	Go: servers and clients of net/http, and how they stop
+io	Go: reads, writes, pipes, connections and commands that may block
+libraries	Go: what a library calls back, holds or waits for
+liveness	P: hot and cold states, and what must happen in the end
+locks	Go: Mutex, RWMutex, Cond, Once and semaphores
+loops	how many rounds a loop goes, and what ends it
+lost-work	Go: main returns while a goroutine still has a call to make
+modules	P: modules, their composition and refinement
+monitors	P: specs that observe events
+panics	Go: panics, recover, and what is deferred
+programs	programs that put several of these together
+proofs	P: invariants that `pogo verify` proves, or refutes with a trace
+rejected	P: programs with an error, which pogo must refuse
+signals	Go: getting, missing, ignoring and resetting a signal
+statements	P: what each statement does
+states	P: states, their handlers, goto, raise, defer and ignore
+timers	Go: timers, tickers and AfterFunc
+values	what a variable holds: nil, numbers, lists, maps and sets
+waitgroups	Go: WaitGroup and errgroup: Add before Wait, Done for each

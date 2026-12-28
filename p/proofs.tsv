@@ -1,0 +1,26 @@
+# The tutorials in Tutorial/Advanced that `pogo verify` runs: the tutorial, what doesn't hold of its proofs (or -), why.
+# P accepts them all: it checks a proof's goals only after each step, not at the start, nor whether the premises contradict each other.
+1_ChainReplicationVerification	-	-
+2_TwoPhaseCommitVerification/KeyValue	Coordinator.Serving on eVoteResp: a spec observes eWriteResp after a send to another machine in the same step (the receiver may run first)	eCommit goes out before eWriteResp: a participant may answer a read with the new version before Consistency sees the write
+2_TwoPhaseCommitVerification/KeyValue	Coordinator.Serving on eVoteResp: the map has the key	Consistency adds to kv[key] on a key's first write, with kv empty, which P's runtime fails
+2_TwoPhaseCommitVerification/KeyValue	Participant.Acting on eReadReq: the map has the key	the same map, read
+2_TwoPhaseCommitVerification/Rounds	-	-
+2_TwoPhaseCommitVerification/Single	-	-
+3_RingLeaderVerification	Server.Proposing entry: the target isn't null	the ring ranges over machine, which holds null: nothing says a server's right neighbour is a server
+3_RingLeaderVerification	Server.Proposing on eNominate: the target isn't null	the same
+4_Paxos	initial states: invariant system_config_prepare_to_acceptors	it ranges over events that weren't sent too
+4_Paxos	initial states: invariant system_config_promise_to_proposers	the same
+4_Paxos	initial states: invariant system_config_reject_to_proposers	the same
+4_Paxos	initial states: invariant system_config_accept_to_acceptors	the same
+4_Paxos	initial states: invariant system_config_accepted_to_proposers	the same
+4_Paxos	initial states: invariant system_config_chosen_to_learners	the same
+4_Paxos	initial states: invariant system_config_preparing_means_not_proposed	the fields start with any value
+4_Paxos	every step: the premises and goals don't contradict each other	an ePrepare that targets m needs m an acceptor, an ePromise a proposer, so every step holds for no reason
+5_Consensus	initial states: invariant quorum_votes_one_vote_per_node	it ranges over votes that weren't sent too: two by one node may differ
+5_Consensus	every step: the premises and goals don't contradict each other	that invariant is false in every state
+5_Consensus	Node.RequestVoting entry: the target isn't null	nothing says that nodes and vote requests name nodes
+5_Consensus	Node.RequestVoting on eRequestVote: the target isn't null	the same
+6_DistributedLock	Node.Act on eGrant: the target isn't null	nothing says that a grant names a node
+7_ShardedKV	initial states: invariant Safety_unique_owner	the nodes' kv start with any value, so two may own one key
+7_ShardedKV	Node.Serving on eReshard: the target isn't null	nothing says that a reshard names a node
+8_LockServer	-	-
