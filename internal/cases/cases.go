@@ -47,7 +47,7 @@ func (o Outcome) String() string { return [...]string{"right", "open", "wrong", 
 
 // Result is what pogo said of a case.
 type Result struct {
-	Got     string // in a word or two, for known.tsv
+	Got     string // in a word or two, for the list of known failures
 	Outcome Outcome
 	Why     string // for a person to read
 }

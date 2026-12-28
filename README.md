@@ -22,7 +22,7 @@ Each case ends as
 
 Any but the right ones must be in the list that `-known` names, with what pogo says and, for a wrong or a broken one, why. The run
 fails if a case isn't as the list has it, a better one included. The list goes with a version of pogo, so pogo's repository keeps it
-(`testdata/functional/known.tsv`). `-update` writes it again and keeps the reasons. `-out <folder>` keeps what pogo wrote for each case.
+(`testdata/known-failures.tsv`). `-update` writes it again and keeps the reasons. `-out <folder>` keeps what pogo wrote for each case.
 
 ## gen: Go programs that are told to stop
 
