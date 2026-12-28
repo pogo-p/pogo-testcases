@@ -1,0 +1,42 @@
+# P's verifier (P compiler with the PVerifier backend, UCLID5, z3), pinned so every run checks with the same tools.
+ARG P_COMMIT=05038c898acb9a0e25e6c6d878df3111e883991e
+ARG UCLID_COMMIT=a4e4e7a22780833c86d6a650af2fcf88a7d00a06
+
+# UCLID5 needs Java 11, sbt and the z3 release its build script pins.
+FROM docker.io/library/eclipse-temurin:11-jdk@sha256:a03ee444ecf147b139b84f7b920ce004a4197a3fae368c7a9ddf01e76e0ed339 AS uclid
+ARG UCLID_COMMIT
+RUN apt-get update && apt-get install -y --no-install-recommends curl git unzip && rm -rf /var/lib/apt/lists/*
+WORKDIR /opt
+# sbt's sum is the one its release publishes; z3's release has none, so its sum is of the file as downloaded 2026-12-24.
+RUN curl -fsSLO https://github.com/Z3Prover/z3/releases/download/z3-4.12.2/z3-4.12.2-x64-glibc-2.31.zip \
+    && curl -fsSLO https://github.com/sbt/sbt/releases/download/v1.4.9/sbt-1.4.9.tgz \
+    && echo "a198851a7403d8b25bab920bd4a4792efe1af5c28a5a932d840af0472d3a83eb  z3-4.12.2-x64-glibc-2.31.zip" >sums \
+    && echo "95468119f7641499367330a60a4b8a6211e6ea7f8bde7d647c67b19dd8fddb6e  sbt-1.4.9.tgz" >>sums \
+    && sha256sum -c sums \
+    && unzip -q z3-4.12.2-x64-glibc-2.31.zip && mv z3-4.12.2-x64-glibc-2.31 z3 && tar xzf sbt-1.4.9.tgz \
+    && rm z3-*.zip sbt-*.tgz sums
+ENV PATH=/opt/sbt/bin:/opt/z3/bin:$PATH LD_LIBRARY_PATH=/opt/z3/bin
+RUN git clone -q https://github.com/uclid-org/uclid.git /src/uclid && git -C /src/uclid checkout -q $UCLID_COMMIT
+WORKDIR /src/uclid
+RUN cp /opt/z3/bin/com.microsoft.z3.jar lib/ && sbt -batch universal:packageBin \
+    && unzip -q target/universal/uclid-0.9.5.zip -d /opt
+
+FROM mcr.microsoft.com/dotnet/sdk:8.0@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5 AS p
+ARG P_COMMIT
+RUN apt-get update && apt-get install -y --no-install-recommends git openjdk-17-jdk-headless && rm -rf /var/lib/apt/lists/*
+RUN git clone -q https://github.com/p-org/P.git /src/P && git -C /src/P checkout -q $P_COMMIT
+WORKDIR /src/P
+RUN dotnet pack Src/PCompiler/PCommandLine/PCommandLine.csproj -c Release \
+    && mkdir -p /nupkg && cp Bld/Drops/Release/Binaries/[Pp].*.nupkg /nupkg/
+
+FROM mcr.microsoft.com/dotnet/sdk:8.0@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5
+RUN apt-get update && apt-get install -y --no-install-recommends openjdk-17-jre-headless && rm -rf /var/lib/apt/lists/*
+COPY --from=uclid /opt/z3 /opt/z3
+COPY --from=uclid /opt/uclid-0.9.5 /opt/uclid
+COPY --from=p /nupkg /tmp/nupkg
+# outside /root, so the run script's own user can run it
+RUN dotnet tool install --tool-path /opt/p --add-source /tmp/nupkg P && rm -rf /tmp/nupkg
+ENV PATH=$PATH:/opt/p:/opt/uclid/bin:/opt/z3/bin LD_LIBRARY_PATH=/opt/z3/bin HOME=/tmp DOTNET_CLI_HOME=/tmp \
+    DOTNET_CLI_TELEMETRY_OPTOUT=1
+RUN p --help >/dev/null && uclid --help >/dev/null && z3 --version
+WORKDIR /work

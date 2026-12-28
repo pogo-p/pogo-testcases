@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Times P and pogo on P's tutorials for pogo's docs/benchmarks.md: check with 20,000 random schedules of one test, then verify
-# with 8 solvers. Both run in crosscheck's container, one run at a time. Rows go to results.tsv beside this script, which
-# keeps every version's, and to dir; the medians to stdout.
+# with 8 solvers. Both run in the container of the Containerfile here, which has P at a fixed commit, one run at a time. Rows go to
+# results.tsv beside this script, which keeps every version's, and to dir; the medians to stdout.
 # Usage: mise run bench-p [dir], default pogo-out/bench-p: about 40 minutes, less for each run that results.tsv has already, and 15
 #   more to build P's image the first time
 # Environment: POGO=../pogo, the checkout of pogo to build; RUNS=3 of each; ENGINE=podman, or docker; AGAIN=yes: also the runs that
@@ -10,14 +10,24 @@ set -euo pipefail
 . "$(dirname "$0")/../lib.sh"
 cd "${POGO:-$bench/../../pogo}"
 ENGINE=${ENGINE:-podman} RUNS=${RUNS:-3} out=$(realpath -m "${1:-pogo-out/bench-p}")
-here=docs/internals/crosscheck image=pogo-crosscheck-p
+here=$bench/p image=pogo-bench-p tutorial=$bench/../p/Tutorial
 user=(--userns=keep-id)
 [[ $ENGINE == *podman ]] || user=(--user "$(id -u):$(id -g)")
 
 rm -rf "$out/cases"
-mkdir -p "$out"
+mkdir -p "$out"/cases/{check/tutorial,verify/{upstream,corrected}}
 "$ENGINE" build -q -t "$image" -f "$here/Containerfile" "$here" >/dev/null
-go run "./$here" cases "$out/cases"
+# P's projects: the tutorials, and pogo's corrected copies, which take upstream's .pproj
+cp -R "$tutorial"/{[1-6]_*,BasicPaxos,Common} "$out/cases/check/tutorial"
+for f in "$tutorial"/Advanced/{*,*/*}/*.pproj; do
+  dir=${f%/*} name=${f#"$tutorial/Advanced/"}
+  name=${name%/*}
+  cp -R "$dir" "$out/cases/verify/upstream/${name//\//_}"
+done
+for dir in testdata/pogo/verify/*; do
+  cp -R "$dir" "$out/cases/verify/corrected"
+  cp "$tutorial/Advanced/${dir##*/}"/*.pproj "$out/cases/verify/corrected/${dir##*/}"
+done
 CGO_ENABLED=0 build
 version[P]=$(sed -n 's/^ARG P_COMMIT=\(.\{12\}\).*/\1/p' "$here/Containerfile")
 rows p/results.tsv
