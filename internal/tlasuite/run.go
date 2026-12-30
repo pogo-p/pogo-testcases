@@ -31,7 +31,7 @@ var (
 )
 
 // checkSettings are pogo's for a world: a line "// check: schedules=N max-steps=N worlds=N ints=LO..HI exhaustive pct=N pos"
-// in it changes them.
+// in it changes them. expect=liveness, there too, is for judge.
 func checkSettings(src string) ([]string, error) {
 	set := map[string]string{"schedules": "300", "max-steps": "1000", "workers": "2", "worlds": "0", "search-memory": "2048"}
 	return settings("check", checkLine, src, set, func(k, v string) bool {
@@ -45,6 +45,8 @@ func checkSettings(src string) ([]string, error) {
 			set[k] = "true"
 		case "pos":
 			set[k] = "true"
+		case "expect":
+			return v == "liveness"
 		default:
 			return false
 		}
@@ -162,6 +164,7 @@ type check struct {
 	set       []string
 	unreached []string // the exceptions, sorted
 	monitors  []string // what a spec machine doesn't reach is no matter
+	stuck     bool     // instead, each test has a cycle that breaks its liveness, where its search ends
 }
 
 // line is one of check --format json --coverage.
@@ -204,13 +207,19 @@ func (c check) judge(tests []line) cases.Result {
 	}
 	for _, t := range tests {
 		switch {
+		case t.Bug != nil && c.stuck && strings.Contains(t.Bug.Msg, " can loop forever through hot states "): // not a run cut short
 		case t.Bug != nil:
 			return cases.Result{Got: "bug in " + t.Test.Test, Outcome: cases.Wrong, Why: t.Bug.Msg}
 		case t.OutOfMemory:
 			return cases.Result{Got: "out of memory", Outcome: cases.Open, Why: t.Test.Test + " isn't all checked"}
 		case t.Unchecked:
 			return cases.Result{Got: "unchecked", Outcome: cases.Open, Why: "no schedule of " + t.Test.Test + " ran to its end"}
+		case c.stuck:
+			return cases.Result{Got: "no bug in " + t.Test.Test, Outcome: cases.Wrong, Why: "upstream's model fails its liveness"}
 		}
+	}
+	if c.stuck {
+		return cases.Result{Got: "as upstream"}
 	}
 	if never := c.never(tests); !slices.Equal(never, c.unreached) {
 		return cases.Result{Got: "reaches other handlers", Outcome: cases.Open, Why: fmt.Sprintf("never reached %q, its lines say %q", never, c.unreached)}

@@ -23,9 +23,11 @@ var (
 	skipped    = regexp.MustCompile(`(?m)^// (\S+): not translated`)
 	specBlock  = regexp.MustCompile(`(?m)^\s*spec (\w+)`)
 	unreached  = regexp.MustCompile(`(?m)^// not reached: ([^(\n]*[^(\s])`)
+	stuck      = regexp.MustCompile(`(?m)^// check:.* expect=liveness\b`)
 )
 
-// Cases are, for each translation, its proofs (<folder>/<spec>.p) and its test world (<folder>/PTst/<spec>.p).
+// Cases are, for each translation, its proofs (<folder>/<spec>.p) and its test world (<folder>/PTst/<spec>.p). A world with
+// expect=liveness translates the model of its name, <spec>.cfg, which must fail there.
 func Cases(root string) ([]cases.Case, error) {
 	manifests, err := filepath.Glob(filepath.Join(root, filepath.FromSlash(specs), "*", "manifest.json"))
 	if err != nil {
@@ -90,6 +92,13 @@ func folder(dir string) ([]cases.Case, error) {
 		}
 		w := check{files: []string{file, world}, unreached: namesIn(unreached, string(b)), monitors: namesIn(specBlock, src+"\n"+string(b))}
 		slices.Sort(w.unreached)
+		if w.stuck = stuck.Match(b); w.stuck {
+			model := strings.TrimSuffix(filepath.Base(file), ".p") + ".cfg"
+			if want[model] != failure {
+				return nil, fmt.Errorf("%s: expect=liveness: the manifest has no failure of %s", world, model)
+			}
+			covered[model] = true
+		}
 		if w.set, err = checkSettings(string(b)); err != nil {
 			return nil, fmt.Errorf("%s: %w", world, err)
 		}

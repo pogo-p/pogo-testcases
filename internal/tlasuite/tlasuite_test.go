@@ -48,6 +48,27 @@ func TestFolder(t *testing.T) {
 	}
 }
 
+// TestFolderStuck: a world with expect=liveness is the model of its name, if that fails upstream.
+func TestFolderStuck(t *testing.T) {
+	for result, ok := range map[string]bool{"liveness failure": true, "success": false} {
+		dir := t.TempDir()
+		if err := os.Mkdir(filepath.Join(dir, "PTst"), 0o700); err != nil {
+			t.Fatal(err)
+		}
+		for file, text := range map[string]string{
+			"manifest.json": `{"modules": [{"path": "a/X.tla", "models": [{"path": "a/X.cfg", "result": "` + result + `"}]}]}`,
+			"X.p":           "Proof other {\n}\n", "PTst/X.p": "// check: exhaustive expect=liveness\n",
+		} {
+			if err := os.WriteFile(filepath.Join(dir, file), []byte(text), 0o600); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if got, err := folder(dir); (err == nil) != ok || ok && len(got) != 2 {
+			t.Errorf("%s: %d cases, %v", result, len(got), err)
+		}
+	}
+}
+
 func TestJudgeProofs(t *testing.T) {
 	const (
 		proved  = `{"proofs": [{"name": "P: l", "failures": []}]}`
@@ -113,6 +134,31 @@ func TestJudgeCheck(t *testing.T) {
 			tests = append(tests, l)
 		}
 		if got := c.judge(tests); got.Outcome != k.is {
+			t.Errorf("%q: %+v, not %s", k.tests, got, k.is)
+		}
+	}
+}
+
+// TestJudgeStuck: with expect=liveness every test needs a liveness bug, and no other.
+func TestJudgeStuck(t *testing.T) {
+	const lasso = `{"test": "a", "bug": {"msg": "liveness: S can loop forever through hot states (now H) without a cold one"}}`
+	for _, k := range []struct {
+		tests []string
+		is    cases.Outcome
+	}{
+		{[]string{lasso}, cases.Right},
+		{[]string{lasso, `{"test": "b"}`}, cases.Wrong},
+		{[]string{`{"test": "b", "bug": {"msg": "assertion failed"}}`}, cases.Wrong},
+		{[]string{`{"test": "b", "bug": {"msg": "liveness: S spent 20 steps in hot states (now H) without reaching a cold one"}}`}, cases.Wrong},
+		{[]string{`{"test": "b", "outOfMemory": true}`}, cases.Open},
+	} {
+		tests := make([]line, len(k.tests))
+		for i, s := range k.tests {
+			if err := json.Unmarshal([]byte(s), &tests[i]); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if got := (check{stuck: true}).judge(tests); got.Outcome != k.is {
 			t.Errorf("%q: %+v, not %s", k.tests, got, k.is)
 		}
 	}

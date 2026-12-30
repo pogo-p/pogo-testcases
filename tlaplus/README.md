@@ -13,10 +13,11 @@ Each folder's `.p` files translate the checks its `manifest.json` lists:
 |---|---|
 | TLC model `X.cfg` | proof `X_cfg`, which must give the manifest's result |
 | TLAPS module `Y.tla` | proof `Y_proof` (`Y` if already so named), which must prove |
+| TLC model `X.cfg`, failing its liveness | world `PTst/X.p` with `expect=liveness`, which must fail so too |
 | a check P can't express | a line `// X.cfg: not translated: why` |
 
 A safety failure comes with a trace. Where TLC has no result ("unknown"), pogo must reach one. A "liveness failure" of a
-translated property is a step's, as refinement is, so a safety failure.
+property that a proof translates is a step's, as refinement is, so a safety failure.
 
 ## Running it
 
@@ -29,6 +30,7 @@ A translation is two cases: `<folder>/<spec>.p`, its proofs with `pogo verify`, 
 with `pogo check`, which must find no bug and reach every state and handler. Lines in a file change how it runs:
 
 - `// verify: depth=N machines=M timeout=S ...` in a spec, `// check: schedules=N max-steps=N exhaustive ...` in a world;
+- `expect=liveness` on that `// check:` line: every test of the world must have a cycle that breaks its liveness, and no other bug;
 - `// not reached: State on e do (why)` in a world: a handler that no test reaches.
 
 `mise run bench-tla` in pogo's repository compares time and memory with TLAPS, TLC and tlx. [bench/tla/results.tsv](../bench/tla/results.tsv)

@@ -1,11 +1,10 @@
 # TLA+ (TLC, TLAPS) vs pogo on tlaplus/Examples
 
-**pogo gives upstream's result on 237 of 255 checks.** The other 18 aren't translated, one of them because of a
-limit of pogo's.
+**pogo gives upstream's result on 238 of 255 checks.** The other 17 repeat another check or have no property to check.
 
-- **Stronger:** `pogo verify` proves the translation for any size, so most of the 237 are stronger results than TLC's.
-- **Weaker:** `verify` proves no liveness, and on one check pogo can't reach TLC's failure
-  ([below](#pogos-limit)).
+- **Stronger:** `pogo verify` proves the translation for any size, so most of the 238 are stronger results than TLC's.
+- **Weaker:** `verify` proves no liveness. Where the state grows for ever, `check` finds a liveness failure only in a model
+  that leaves out what grows ([below](#a-state-that-only-grows)).
 - **Speed:** measured in [pogo's docs](https://github.com/pogo-p/pogo/blob/main/docs/benchmarks-tla.md).
 
 ## The checks
@@ -15,10 +14,9 @@ checked by pogo, or has a line saying why not.
 
 | Outcome | Checks |
 |---|---|
-| Translated, pogo gives upstream's result (proved, or the failure's trace) | 237 |
+| Translated, pogo gives upstream's result (proved, or the failure's trace) | 238 |
 | Not translated: repeats another check | 10 |
 | Not translated: TLC tooling with no property (animations, statistics, smoke runs, log matching) | 7 |
-| Not translated: pogo's limit | 1 |
 
 ## Where they differ
 
@@ -29,18 +27,15 @@ checked by pogo, or has a line saying why not.
 | Atomicity | an action reads and writes any variables at once | a step handles one message, so reading another process takes a request and answer, and traces grow |
 | Liveness | TLC checks temporal properties under WF/SF fairness | only `check`, in bounded worlds: hot states, by fair random schedules or `--exhaustive` |
 
-## pogo's limit
+## A state that only grows
 
-### MCDistributedReplicatedLog: no liveness lasso over unbounded state
+Upstream's result for `MCDistributedReplicatedLog` is a liveness failure of `InSync` (each two logs are equal again and
+again). To find it a search has to come back to a state, but the logs only grow.
 
-Upstream's result is a liveness failure of `InSync` (the logs are equal again and again).
-
-- TLC finds it only because `VIEW DropCommonPrefix` hashes states without the prefix all logs share.
-- pogo proves TypeOK and BoundedLag and checks AllExtending, but InSync's failure isn't reached.
-- Random schedules sync the logs within a few steps. The run that never does has probability about 2^-k over k copies.
-- `--exhaustive` needs a repeated state, but logs only grow. It stops at `check.max-steps` or the memory limit.
-
-Missing: a view for fingerprints (replaying cycles, since a view can fake one), or liveness in `verify`.
+| | How the state repeats |
+|---|---|
+| TLC | `VIEW DropCommonPrefix`: states that differ only in the prefix all logs share count as one. TLC takes the view at its word, and a wrong one can show a cycle that isn't there |
+| pogo | [the model](specifications/FiniteMonotonic/MCDistributedReplicatedLog.p) itself keeps only how far each log is past the shortest. `pogo verify` proves, for any number of servers, that each run of it is one of the whole logs, as fair as TLA+ asks, and `pogo check -x` finds the cycle |
 
 ## Smaller issues
 

@@ -142,10 +142,8 @@ Theorem BoundedLag {
 }
 
 // MCDistributedReplicatedLog.cfg: INVARIANTS TypeOK and BoundedLag, PROPERTIES AllExtending and InSync, three
-// servers, one value, Lag 3; the proof is for any. AllExtending is PTst's.
-// MCDistributedReplicatedLog.cfg: not translated: its result is InSync's failure, TLC's lasso in which the logs are
-// never all the same again; a proof shows no liveness failure, and random runs keep meeting in sync. TypeOK and
-// BoundedLag, which hold, are proved below.
+// servers, one value, Lag 3. TypeOK and BoundedLag are proved below, for any; AllExtending is PTst's; InSync, which
+// fails, is MCDistributedReplicatedLog.p's.
 Proof BoundedLagProof {
     prove setup, turns, lengths, BoundedLag;
 }
