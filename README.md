@@ -61,6 +61,24 @@ the opposite; one that must be refused is right if pogo exits with 3.
 
 P's verification tutorials are for `pogo verify`: what it can't prove must be exactly what doesn't hold (`p/proofs.tsv`). They are long cases.
 
+## verify: P programs with failing lines marked
+
+A suite of `pogo verify`: `verify/small/<topic>/<case>.p`, one-screen programs, one thing each. One named `ok_` can't fail, one named
+`bad_` can. The end of a line says what is true of it, and a line without a mark holds:
+
+```p
+assert n > 5; // fails
+```
+
+| | |
+|---|---|
+| `// fails` | some run fails there: no proof may say otherwise, and a search must have a confirmed trace to it |
+| `// unproved` | it holds, but a proof would need an invariant that the program doesn't have |
+| `// endless` | a loop that never ends |
+
+Each program runs three times, and each must say the same: a proof with its search, the explicit search alone, and the solver's search
+alone. A line `// verify: machines=2 depth=3` gives the settings that a program needs.
+
 ## tlaplus: TLA+ specs in P
 
 The suite of `pogo verify`, and of `pogo check` on bigger programs: 58 folders of tlaplus/Examples with [translations](tlaplus/README.md). TLC's and

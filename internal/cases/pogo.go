@@ -82,11 +82,20 @@ type Proofs struct {
 		Failures []Unproved
 	}
 	Unproven        []string `json:"unproven_premises"`
-	Counterexamples []struct{ What, Induction string }
+	Counterexamples []Trace
+	Exhausted       bool // it saw every state that can be reached
 }
 
-// Unproved is what of a step pogo couldn't prove.
-type Unproved struct{ Step, What string }
+// Unproved is what of a step pogo couldn't prove, and its file:line:column.
+type Unproved struct{ Step, What, At string }
+
+// Trace is steps to a failure, or with Induction, to a step that breaks an invariant from a state that may not be reachable.
+type Trace struct {
+	What, Induction  string
+	At               struct{ Line int }
+	Replayed, Broken bool // the interpreter runs its steps, and fails as it does
+	Explicit         bool // the interpreter found it
+}
 
 // Verify runs pogo verify on one program.
 func Verify(ctx context.Context, e Env, args ...string) (Proofs, *Result) {

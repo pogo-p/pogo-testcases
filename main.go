@@ -23,6 +23,7 @@ import (
 	"github.com/pogo-p/pogo-testcases/internal/gosuite"
 	"github.com/pogo-p/pogo-testcases/internal/psuite"
 	"github.com/pogo-p/pogo-testcases/internal/tlasuite"
+	"github.com/pogo-p/pogo-testcases/internal/verifysuite"
 )
 
 const usage = `usage: testcases <command> [flags] [path ...]
@@ -111,7 +112,7 @@ func (o options) do(ctx context.Context, name string, paths []string, stdout io.
 		all, byID[pr.ID] = append(all, pr.Case()), pr
 	}
 	if name != "truth" { // only Go programs run for real
-		for _, suite := range []func(string) ([]cases.Case, error){psuite.Cases, tlasuite.Cases} {
+		for _, suite := range []func(string) ([]cases.Case, error){psuite.Cases, tlasuite.Cases, verifysuite.Cases} {
 			more, err := suite(o.root)
 			if err != nil {
 				return 0, err
