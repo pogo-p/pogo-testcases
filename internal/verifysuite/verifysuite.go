@@ -3,8 +3,6 @@ package verifysuite
 
 import (
 	"fmt"
-	"os"
-	"path/filepath"
 	"regexp"
 	"slices"
 	"strings"
@@ -38,28 +36,11 @@ var (
 
 // Cases are the programs verify/small/<topic>/<name>.p: ok_ ones can't fail, bad_ ones can.
 func Cases(root string) ([]cases.Case, error) {
-	files, err := filepath.Glob(filepath.Join(root, filepath.FromSlash(small), "*", "*.p"))
-	if err != nil {
-		return nil, err
-	}
-	var out []cases.Case
-	for _, file := range files {
-		src, err := os.ReadFile(file) //nolint:gosec // a case
-		if err != nil {
-			return nil, err
-		}
-		pr, name, topic := read(string(src)), filepath.Base(file), filepath.Base(filepath.Dir(file))
+	return cases.Small(root, small, func(file, src string) (cases.Case, bool, error) {
+		pr := read(src)
 		pr.file = file
-		prefix := "ok_"
-		if len(pr.at(fails)) > 0 {
-			prefix = "bad_"
-		}
-		if !strings.HasPrefix(name, prefix) {
-			return nil, fmt.Errorf("%s: %d lines end in // fails, so its name must start with %s", file, len(pr.at(fails)), prefix)
-		}
-		out = append(out, cases.Case{ID: small + "/" + topic + "/" + name, Topics: []string{topic, "proofs"}, Run: pr.run})
-	}
-	return out, nil
+		return cases.Case{Topics: []string{"proofs"}, Run: pr.run}, len(pr.at(fails)) > 0, nil
+	})
 }
 
 // read finds the marks in src, and the settings of a line "// verify: machines=2 depth=4".

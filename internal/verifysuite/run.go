@@ -25,10 +25,8 @@ var ways = []struct {
 	{"solver's search", []string{"strategy=search", "explore=0"}, false},
 }
 
-const asItSays = "as it says"
-
 func (pr program) run(ctx context.Context, env cases.Env) cases.Result {
-	worst := cases.Result{Got: asItSays}
+	worst := cases.Result{Got: cases.AsItSays}
 	for _, way := range ways {
 		var args []string
 		for _, kv := range slices.Concat(common, way.set) {
@@ -41,10 +39,7 @@ func (pr program) run(ctx context.Context, env cases.Env) cases.Result {
 		} else {
 			r = pr.judge(said, way.proves)
 		}
-		if r.Outcome > worst.Outcome {
-			worst = r
-			worst.Got = way.name + ": " + r.Got
-		}
+		worst = cases.Worse(worst, r, way.name+": ")
 	}
 	return worst
 }
@@ -97,7 +92,7 @@ func (pr program) judge(said cases.Proofs, proves bool) cases.Result {
 			return cases.Result{Got: what[0], Outcome: outcome, Why: strings.Join(what, "; ")}
 		}
 	}
-	return cases.Result{Got: asItSays}
+	return cases.Result{Got: cases.AsItSays}
 }
 
 // lineOf is the line of a file:line:column.

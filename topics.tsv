@@ -1,26 +1,35 @@
 # What a case is about: its folder, or what its code uses. `testcases run -topic <topic>` runs those of every suite.
 asserts	P: asserts and assumes: which of a step's can fail
 channels	Go: sends, receives, buffers, closes and select
+choices	P: $, $$ and choose: what each may give, and that every value is tried
 contexts	Go: who ends a context, and who waits for that
+events	P: how events are sent, queued, deferred, ignored, raised and received
+failures	P: what stops a program: a number, an index, a key, a cast, an endless loop
 flags	Go: a variable or a count that goroutines share and look at again and again
 functions	Go: which function a call reaches: values, closures, interfaces, generic code
 halt	P: machines that halt, by themselves or by a message
 http	Go: servers and clients of net/http, and how they stop
 io	Go: reads, writes, pipes, connections and commands that may block
 libraries	Go: what a library calls back, holds or waits for
+limits	P: schedules that are cut, grow for ever or are deep, and models that leave something out
 liveness	P: hot and cold states, and what must happen in the end
 locks	Go: Mutex, RWMutex, Cond, Once and semaphores
 loops	how many rounds a loop goes, and what ends it
 lost-work	Go: main returns while a goroutine still has a call to make
+machines	P: machines that create, replace and wait for each other, and many of a kind
 modules	P: modules, their composition and refinement
 monitors	P: specs that observe events
 nulls	P: null of a function without a result, and of type event
+order	P: bugs that only some orders of events have
 panics	Go: panics, recover, and what is deferred
+params	P: tests with parameters
 programs	programs that put several of these together
 proofs	P: invariants that `pogo verify` proves, or refutes with a trace
+pures	P: pure functions, with a body and without
 receives	P: code that waits in a receive, and what changes meanwhile
 rejected	P: programs with an error, which pogo must refuse
 signals	Go: getting, missing, ignoring and resetting a signal
+specs	P: what specs and scenarios see, and when
 statements	P: what each statement does
 states	P: states, their handlers, goto, raise, defer and ignore
 timers	Go: timers, tickers and AfterFunc

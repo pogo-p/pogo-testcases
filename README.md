@@ -61,6 +61,29 @@ the opposite; one that must be refused is right if pogo exits with 3.
 
 P's verification tutorials are for `pogo verify`: what it can't prove must be exactly what doesn't hold (`p/proofs.tsv`). They are long cases.
 
+## check: P programs that say how each test ends
+
+A suite of `pogo check`: `check/small/<topic>/<case>.p`, one-screen programs, one thing each, mostly what pogo adds to P or prints itself:
+tests with parameters, hot states, choices, scenarios, `pure` functions, limits, and the steps of a bug. One named `bad_` has a test with a
+bug, or is refused; the tests of one named `ok_` have none. The first lines say what each test ends in:
+
+```p
+// want: count___n_2: proven
+// want: count___n_3: BUG assertion failed: 3 is too many
+// says: count___n_3: M(1) chooses 2
+```
+
+| | |
+|---|---|
+| `// want: <test>: <verdict>` | `BUG` and a part of its message, `proven`, `within limits`, or `tested` if the search can't end. Each test of the file needs one |
+| `// says: <test>: <text>` | what else pogo must print about the test, or write in its trace. Only what every run with the bug has |
+| `// check: max-steps=50` | settings that the program needs |
+| `// refused: <text>` | the program has an error, which pogo must name |
+| `// rare` | random schedules may miss the bugs |
+
+Each program runs four times, and each must say the same: every schedule with two workers and with one, random ones, and random ones with
+priorities (`check.pct`), which may miss a bug.
+
 ## verify: P programs with failing lines marked
 
 A suite of `pogo verify`: `verify/small/<topic>/<case>.p`, one-screen programs, one thing each. One named `ok_` can't fail, one named
