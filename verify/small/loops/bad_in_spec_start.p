@@ -7,6 +7,7 @@ spec Watch observes eAny {
       assert false; // fails
       while (true) { n = n + 1; }
     }
+    ignore eAny;
   }
 }
 machine M {
